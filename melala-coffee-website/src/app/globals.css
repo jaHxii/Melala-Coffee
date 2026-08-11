@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Ethiopian Coffee Color Palette */
+  --primary-brown: #4B3621;
+  --secondary-cream: #F5E6D3;
+  --accent-green: #009A44;
+  --accent-gold: #FCDD09;
+  --accent-blue: #0088CC;
+  --background: #FEFEFE;
+  --text-dark: #2C2C2C;
+  --text-light: #666666;
+  
+  /* Semantic colors */
+  --foreground: var(--text-dark);
+  --muted-foreground: var(--text-light);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary-brown: var(--primary-brown);
+  --color-secondary-cream: var(--secondary-cream);
+  --color-accent-green: var(--accent-green);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-blue: var(--accent-blue);
+  --color-text-dark: var(--text-dark);
+  --color-text-light: var(--text-light);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Accessibility improvements */
+*:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Button base styles */
+.btn-primary {
+  background-color: var(--primary-brown);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background-color: #3a2818;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(75, 54, 33, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-brown);
+  border: 2px solid var(--primary-brown);
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-brown);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Card styles */
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Ethiopian text styling */
+.ethiopic-text {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+/* Typography Scale */
+.heading-xl { 
+  font-size: 3rem; 
+  font-weight: 700; 
+  line-height: 1.1;
+}
+
+.heading-lg { 
+  font-size: 2.25rem; 
+  font-weight: 600; 
+  line-height: 1.2;
+}
+
+.heading-md { 
+  font-size: 1.875rem; 
+  font-weight: 600; 
+  line-height: 1.3;
+}
+
+.heading-sm { 
+  font-size: 1.5rem; 
+  font-weight: 500; 
+  line-height: 1.4;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive text sizes */
+@media (max-width: 768px) {
+  .heading-xl {
+    font-size: 2rem;
+  }
+  
+  .heading-lg {
+    font-size: 1.75rem;
+  }
+  
+  .heading-md {
+    font-size: 1.5rem;
+  }
+  
+  .heading-sm {
+    font-size: 1.25rem;
+  }
+}
+/* Ethiopian Font Support */
+.font-ethiopic {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+/* Scrollbar utilities */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+/* Smooth scrolling for category navigation */
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Custom focus styles for accessibility */
+.focus-visible:focus {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Loading animation for images */
+.image-loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, transparent 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Menu category transition effects */
+.category-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Price highlighting */
+.price-highlight {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #e6c308 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

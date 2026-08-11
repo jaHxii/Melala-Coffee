@@ -1,15 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { businessInfo } from '@/data/businessInfo';
 
-export default function FloatingChat() {
-  const [mounted, setMounted] = useState(false);
-  const telegramHandle = businessInfo.contact?.social?.telegram;
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export default function FloatingChat() {
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const telegramHandle = businessInfo.contact?.social?.telegram;
 
   if (!mounted || !telegramHandle) return null;
 

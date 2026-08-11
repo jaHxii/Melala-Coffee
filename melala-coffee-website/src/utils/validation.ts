@@ -116,7 +116,7 @@ export function validatePickupTime(pickupTime: string): ValidationResult {
       if (timeDifference < minPreparationTime) {
         errors.push('Please allow at least 15 minutes for order preparation');
       }
-    } catch (error) {
+    } catch {
       errors.push('Invalid pickup time format');
     }
   }

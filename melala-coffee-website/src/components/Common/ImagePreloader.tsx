@@ -48,7 +48,6 @@ const ImagePreloader = ({ images, priority = false, formats = ['webp', 'avif', '
   // Get optimal image format based on browser support
   const getOptimalImageSrc = useCallback((src: string, supportedFormats: Record<string, boolean>) => {
     const extension = src.split('.').pop()?.toLowerCase();
-    const basePath = src.replace(/\.[^/.]+$/, '');
     
     // Try modern formats first if supported
     for (const format of formats) {
@@ -96,7 +95,7 @@ const ImagePreloader = ({ images, priority = false, formats = ['webp', 'avif', '
             
             // Set fetch priority if supported
             if ('fetchPriority' in img) {
-              (img as any).fetchPriority = priority ? 'high' : 'low';
+              (img as HTMLImageElement & { fetchPriority: string }).fetchPriority = priority ? 'high' : 'low';
             }
             
             img.src = optimizedSrc;
@@ -127,7 +126,7 @@ const ImagePreloader = ({ images, priority = false, formats = ['webp', 'avif', '
         setTimeout(preloadImages, 100);
       }
     }
-  }, [images, priority, formats, getOptimalImageSrc]);
+  }, [images, priority, formats, getOptimalImageSrc, checkFormatSupport]);
 
   // This component doesn't render anything visible
   return null;

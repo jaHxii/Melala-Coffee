@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { getAllMenuItems, getMenuItemsByCategory, menuCategories, businessInfo } from '@/data/businessInfo';
+import React, { useState } from 'react';
+import { getMenuItemsByCategory, menuCategories, businessInfo } from '@/data/businessInfo';
 import { MenuItem, OrderFormData } from '@/types';
 import { validateOrderForm } from '@/utils/validation';
 import { Clock, ShoppingBag, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -87,14 +87,10 @@ export default function OrderForm() {
     return orderItems.reduce((total, item) => total + (item.price.amount * item.quantity), 0);
   };
 
-  // Update order details when items change
-  useEffect(() => {
-    const orderDetails = orderItems
-      .map(item => `${item.quantity}x ${item.name} - ${item.price.amount * item.quantity} ETB`)
-      .join('\n');
-    
-    setFormData(prev => ({ ...prev, orderDetails }));
-  }, [orderItems]);
+  // Derive order details from the selected items
+  const orderDetails = orderItems
+    .map(item => `${item.quantity}x ${item.name} - ${item.price.amount * item.quantity} ETB`)
+    .join('\n');
 
   // Handle form input changes
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -112,7 +108,7 @@ export default function OrderForm() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const validation = validateOrderForm(formData);
+    const validation = validateOrderForm({ ...formData, orderDetails });
     
     if (!validation.isValid) {
       const fieldErrors: Record<string, string> = {};
@@ -167,7 +163,7 @@ export default function OrderForm() {
         setIsSubmitted(false);
       }, 5000);
       
-    } catch (error) {
+    } catch {
       setErrors({ submit: 'Failed to submit order. Please try calling us instead.' });
       setIsSubmitting(false);
     }
@@ -182,7 +178,7 @@ export default function OrderForm() {
           Thank you, {formData.name}! Your order has been received and will be ready for pickup at {formData.pickupTime}.
         </p>
         <p className="text-text-light mb-6">
-          We'll call you at {formData.phone} if we have any questions about your order.
+          We&apos;ll call you at {formData.phone} if we have any questions about your order.
         </p>
         <div className="bg-white p-4 rounded-lg mb-6">
           <h3 className="font-semibold mb-2">Order Summary:</h3>
@@ -211,7 +207,7 @@ export default function OrderForm() {
       <div className="mb-8 text-center">
         <h2 className="heading-lg text-primary-brown mb-4">Place Your Order</h2>
         <p className="text-text-light">
-          Select items from our menu and we'll have your order ready for pickup
+          Select items from our menu and we&apos;ll have your order ready for pickup
         </p>
       </div>
 

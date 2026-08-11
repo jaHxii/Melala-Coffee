@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { GiCoffeeBeans, GiCoffeeCup } from 'react-icons/gi';
 import { FaUsers } from 'react-icons/fa';
 

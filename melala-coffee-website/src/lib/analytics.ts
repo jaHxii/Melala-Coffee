@@ -40,8 +40,8 @@ export const initGA = () => {
   document.head.appendChild(script2);
 
   // Set global gtag function
-  window.gtag = window.gtag || function() {
-    (window.dataLayer = window.dataLayer || []).push(arguments);
+  window.gtag = window.gtag || function(...args: unknown[]) {
+    (window.dataLayer = window.dataLayer || []).push(args);
   };
 };
 
@@ -61,7 +61,7 @@ export const trackEvent = (
   category: string = 'engagement',
   label?: string,
   value?: number,
-  custom_parameters?: Record<string, any>
+  custom_parameters?: Record<string, unknown>
 ) => {
   if (!isGAEnabled() || typeof window === 'undefined' || !window.gtag) return;
 
@@ -78,7 +78,15 @@ export const trackEvent = (
 };
 
 // Enhanced ecommerce events for order tracking
-export const trackPurchase = (transactionId: string, items: any[], totalValue: number) => {
+interface PurchaseItem {
+  id: string;
+  name: string;
+  category: string;
+  quantity: number;
+  price: { amount: number };
+}
+
+export const trackPurchase = (transactionId: string, items: PurchaseItem[], totalValue: number) => {
   if (!isGAEnabled() || typeof window === 'undefined' || !window.gtag) return;
 
   window.gtag('event', 'purchase', {
@@ -98,7 +106,7 @@ export const trackPurchase = (transactionId: string, items: any[], totalValue: n
 // Track form submissions (conversions)
 export const trackFormSubmission = (
   formType: 'contact' | 'order' | 'newsletter',
-  formData?: Record<string, any>
+  formData?: Record<string, unknown>
 ) => {
   if (!isGAEnabled() || typeof window === 'undefined' || !window.gtag) return;
 
@@ -207,7 +215,7 @@ export const trackDownload = (fileName: string, fileType: string) => {
 // Enhanced conversion tracking for local business
 export const trackLocalBusinessGoal = (
   goalType: 'visit_planned' | 'menu_viewed' | 'contact_info_viewed' | 'hours_checked',
-  details?: Record<string, any>
+  details?: Record<string, unknown>
 ) => {
   if (!isGAEnabled() || typeof window === 'undefined' || !window.gtag) return;
 
@@ -226,7 +234,7 @@ export const trackLocalBusinessGoal = (
 // Declare gtag function for TypeScript
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void;
-    dataLayer: any[];
+    gtag: (...args: unknown[]) => void;
+    dataLayer: unknown[];
   }
 }

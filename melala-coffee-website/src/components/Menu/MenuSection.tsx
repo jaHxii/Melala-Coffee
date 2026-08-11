@@ -47,7 +47,7 @@ export default function MenuSection({ title, items, showTitle = false }: MenuSec
         role="list"
         aria-labelledby={showTitle ? `section-${title.toLowerCase().replace(/\s+/g, '-')}` : undefined}
       >
-        {items.map((item, index) => (
+        {items.map((item) => (
           <div key={item.id} role="listitem">
             <MenuItemCard item={item} />
           </div>

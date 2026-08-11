@@ -5,11 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { initGA, trackPageView, isGAEnabled } from '@/lib/analytics';
 import { getCoreWebVitalsChecker } from '@/utils/coreWebVitals';
 
-interface GoogleAnalyticsProps {
-  trackingId?: string;
-}
-
-export default function GoogleAnalytics({ trackingId }: GoogleAnalyticsProps) {
+export default function GoogleAnalytics() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 

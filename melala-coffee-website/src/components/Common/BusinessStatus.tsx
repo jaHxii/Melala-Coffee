@@ -19,9 +19,6 @@ export default function BusinessStatus({
   const [statusData, setStatusData] = useState(() => getCurrentStatus());
 
   useEffect(() => {
-    // Update status immediately
-    setStatusData(getCurrentStatus());
-
     // Set up interval to update status periodically
     const interval = setInterval(() => {
       setStatusData(getCurrentStatus());

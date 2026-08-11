@@ -164,7 +164,7 @@ export default function ContactForm() {
         </div>
         <h3 className="heading-sm text-primary-brown mb-2">Message Sent!</h3>
         <p className="text-text-dark mb-4">
-          Thank you for contacting Melala Coffee. We've received your message and will respond within 24 hours.
+          Thank you for contacting Melala Coffee. We&apos;ve received your message and will respond within 24 hours.
         </p>
         <button
           onClick={() => setIsSubmitted(false)}
@@ -180,7 +180,7 @@ export default function ContactForm() {
     <div className="bg-white p-6 rounded-lg shadow-md border border-gray-100">
       <h3 className="heading-sm text-primary-brown mb-4">Send Us a Message</h3>
       <p className="text-text-light mb-6">
-        Have a question, want to place an order, or planning an event? We'd love to hear from you!
+        Have a question, want to place an order, or planning an event? We&apos;d love to hear from you!
       </p>
 
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
@@ -339,7 +339,7 @@ export default function ContactForm() {
         </button>
 
         <p className="text-sm text-text-light">
-          * Required fields. We'll respond within 24 hours during business days.
+          * Required fields. We&apos;ll respond within 24 hours during business days.
         </p>
       </form>
     </div>

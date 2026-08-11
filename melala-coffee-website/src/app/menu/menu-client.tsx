@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { MenuCategory } from '@/types';
-import { menuCategories, getMenuItemsByCategory, getAllMenuItems } from '@/data/businessInfo';
+import { menuCategories, getMenuItemsByCategory } from '@/data/businessInfo';
 import MenuCategoryNav from '@/components/Menu/MenuCategoryNav';
 import MenuSection from '@/components/Menu/MenuSection';
 
@@ -114,7 +114,7 @@ export default function MenuPageClient() {
               
               <div className="mt-4 pt-4 border-t border-gray-200 text-center">
                 <p className="font-semibold text-gray-900 mb-1">📱 Telegram Orders Coming Soon!</p>
-                <p className="text-xs">We're working on convenient messaging-based ordering.</p>
+                <p className="text-xs">We&apos;re working on convenient messaging-based ordering.</p>
               </div>
             </div>
           </div>

@@ -40,12 +40,12 @@ const PerformanceMonitor = ({
     const monitorResourceLoading = () => {
       if ('performance' in window && 'getEntriesByType' in performance) {
         // Monitor image loading performance
-        const imageEntries = performance.getEntriesByType('resource').filter((entry: any) => 
+        const imageEntries = (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).filter((entry) => 
           entry.name.match(/\.(jpg|jpeg|png|gif|webp|avif|svg)$/i)
         );
 
         if (imageEntries.length > 0) {
-          const totalImageLoadTime = imageEntries.reduce((sum: number, entry: any) => 
+          const totalImageLoadTime = imageEntries.reduce((sum: number, entry) => 
             sum + (entry.responseEnd - entry.startTime), 0
           );
           const averageImageLoadTime = totalImageLoadTime / imageEntries.length;
@@ -54,13 +54,13 @@ const PerformanceMonitor = ({
 
           // Report slow-loading images in development
           if (process.env.NODE_ENV === 'development') {
-            const slowImages = imageEntries.filter((entry: any) => 
+            const slowImages = imageEntries.filter((entry) => 
               (entry.responseEnd - entry.startTime) > 1000
             );
             
             if (slowImages.length > 0) {
               console.group('⚠️ Slow loading images (>1s):');
-              slowImages.forEach((entry: any) => {
+              slowImages.forEach((entry) => {
                 console.log(`${entry.name}: ${(entry.responseEnd - entry.startTime).toFixed(2)}ms`);
               });
               console.groupEnd();
@@ -84,7 +84,7 @@ const PerformanceMonitor = ({
       try {
         const navObserver = new PerformanceObserver((entryList) => {
           const entries = entryList.getEntries();
-          entries.forEach((entry: any) => {
+          entries.forEach((entry) => {
             if (process.env.NODE_ENV === 'development') {
               console.log(`🚀 Navigation timing: ${entry.name} - ${entry.duration.toFixed(2)}ms`);
             }

@@ -63,7 +63,7 @@ export default function HoursAndInfo({ className = '' }: HoursAndInfoProps) {
           ))}
         </div>
         <p className="mt-4 text-sm text-text-light">
-          We're continuously working to add more convenient payment options for our customers.
+          We&apos;re continuously working to add more convenient payment options for our customers.
         </p>
       </div>
 

@@ -110,7 +110,7 @@ export default function OrderInstructions() {
         </h2>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {orderSteps.map((step, index) => (
+          {orderSteps.map((step) => (
             <div key={step.step} className="text-center">
               {/* Step Number */}
               <div className="w-12 h-12 bg-primary-brown text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">

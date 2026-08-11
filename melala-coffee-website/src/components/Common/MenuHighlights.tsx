@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 
 const MenuHighlights = () => {
   // Sample customer favorite menu items

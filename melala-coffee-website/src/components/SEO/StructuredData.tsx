@@ -148,7 +148,7 @@ export default function StructuredData({ page = 'home' }: StructuredDataProps) {
   };
 
   // Combine schemas based on page
-  const schemas: any[] = [businessSchema, organizationSchema, websiteSchema];
+  const schemas: Record<string, unknown>[] = [businessSchema, organizationSchema, websiteSchema];
   if (menuSchema) {
     schemas.push(menuSchema);
   }
@@ -164,7 +164,7 @@ export default function StructuredData({ page = 'home' }: StructuredDataProps) {
       id="structured-data"
       type="application/ld+json"
       dangerouslySetInnerHTML={structuredDataScript}
-      strategy="beforeInteractive"
+      strategy="afterInteractive"
     />
   );
 }

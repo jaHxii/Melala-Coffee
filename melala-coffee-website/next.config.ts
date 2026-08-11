@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
     // Optimized device sizes for Ethiopian coffee shop website
     deviceSizes: [320, 420, 640, 768, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512],
-    // Minimize layout shift
-    minimumCacheTTL: 60,
+    // Cache optimized images for a year
+    minimumCacheTTL: 31536000,
     // Allow optimization for static images
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",

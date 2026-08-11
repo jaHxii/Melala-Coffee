@@ -1,6 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+
+const emptySubscribe = () => () => {};
 
 // Mock reviews data
 const reviews = [
@@ -32,11 +34,7 @@ const reviews = [
 
 export default function GoogleReviews() {
   const [activeReview, setActiveReview] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   const nextReview = () => {
     setActiveReview((prev) => (prev === reviews.length - 1 ? 0 : prev + 1));

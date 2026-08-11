@@ -94,7 +94,7 @@ const OptimizedImage = ({
     
     // Lower quality for slow connections
     if (typeof navigator !== 'undefined' && 'connection' in navigator) {
-      const connection = (navigator as any).connection;
+      const connection = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
       if (connection?.effectiveType === '2g' || connection?.effectiveType === 'slow-2g') {
         return 60;
       }
@@ -124,7 +124,7 @@ const OptimizedImage = ({
 
   // Add fetchPriority for supported browsers
   if (typeof window !== 'undefined' && 'fetchPriority' in HTMLImageElement.prototype) {
-    (imageProps as any).fetchPriority = fetchPriority;
+    (imageProps as typeof imageProps & { fetchPriority: string }).fetchPriority = fetchPriority;
   }
 
   if (hasError) {
@@ -150,7 +150,7 @@ const OptimizedImage = ({
           imageSizes={defaultSizes}
         />
       )}
-      <Image {...imageProps} priority={priority} />
+      <Image {...imageProps} alt={alt} priority={priority} />
       {isLoading && (
         <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
           <div className="text-gray-400">Loading...</div>

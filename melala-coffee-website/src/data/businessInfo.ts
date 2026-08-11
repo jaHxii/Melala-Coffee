@@ -242,7 +242,7 @@ function formatTime12Hour(time24: string): string {
 }
 
 // Function to check if currently within business hours
-export function isWithinBusinessHours(customTime?: Date): boolean {
+export function isWithinBusinessHours(): boolean {
   const { isOpen } = getCurrentStatus();
   return isOpen;
 }

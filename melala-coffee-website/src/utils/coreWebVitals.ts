@@ -93,13 +93,14 @@ export class CoreWebVitalsChecker {
 
     // Observe layout shifts for CLS
     let clsValue = 0;
-    let clsEntries: PerformanceEntry[] = [];
+    const clsEntries: PerformanceEntry[] = [];
 
     try {
       const clsObserver = new PerformanceObserver((entryList) => {
         for (const entry of entryList.getEntries()) {
-          if (!(entry as any).hadRecentInput) {
-            clsValue += (entry as any).value;
+          const layoutShift = entry as PerformanceEntry & { hadRecentInput: boolean; value: number };
+          if (!layoutShift.hadRecentInput) {
+            clsValue += layoutShift.value;
             clsEntries.push(entry);
           }
         }
@@ -299,5 +300,5 @@ export function checkCoreWebVitalsTargets() {
 
 // Development helper to check performance on demand
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
-  (window as any).checkCoreWebVitals = checkCoreWebVitalsTargets;
+  (window as Window & { checkCoreWebVitals?: typeof checkCoreWebVitalsTargets }).checkCoreWebVitals = checkCoreWebVitalsTargets;
 }

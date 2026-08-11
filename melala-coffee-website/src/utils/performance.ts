@@ -46,8 +46,8 @@ export function reportWebVitals(metric: WebVitalMetric) {
   // In production, send to analytics service
   if (process.env.NODE_ENV === 'production') {
     // Send to Google Analytics 4
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', metric.name, {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', metric.name, {
         event_category: 'Web Vitals',
         value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
         event_label: metric.rating,
@@ -67,7 +67,7 @@ export function reportWebVitals(metric: WebVitalMetric) {
       // Keep only last 10 measurements
       const recentVitals = vitalsData.slice(-10);
       localStorage.setItem('webVitals', JSON.stringify(recentVitals));
-    } catch (error) {
+    } catch {
       // Silently fail if localStorage is not available
     }
   }
@@ -139,7 +139,7 @@ export function preloadImage(src: string, priority: 'high' | 'low' = 'low'): Pro
     
     // Set fetchpriority if supported
     if ('fetchPriority' in img) {
-      (img as any).fetchPriority = priority;
+      (img as HTMLImageElement & { fetchPriority: string }).fetchPriority = priority;
     }
     
     img.src = src;
@@ -212,7 +212,7 @@ export function observePerformance(): void {
     try {
       const lcpObserver = new PerformanceObserver((entryList) => {
         const entries = entryList.getEntries();
-        const lcpEntry = entries[entries.length - 1] as any;
+        const lcpEntry = entries[entries.length - 1];
         
         const metric: WebVitalMetric = {
           name: 'LCP',
@@ -238,7 +238,7 @@ export function observePerformance(): void {
   }
 }
 
-export default {
+const performanceUtils = {
   reportWebVitals,
   preloadImage,
   preloadCriticalImages,
@@ -247,3 +247,5 @@ export default {
   getRating,
   CORE_WEB_VITALS_THRESHOLDS
 };
+
+export default performanceUtils;

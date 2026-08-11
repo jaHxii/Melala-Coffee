@@ -9,17 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.7.1",
-    "@next/font": "^14.2.15",
     "@next/third-parties": "^16.3.0",
     "lucide-react": "^1.31.0",
     "next": "16.3.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-hook-form": "^7.85.0",
     "react-icons": "^5.7.0",
-    "web-vitals": "^6.1.0",
-    "zod": "^3.25.76"
+    "web-vitals": "^6.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
